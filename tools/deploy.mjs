@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
-const run = (cmd, args, cwd = root) => execFileSync(cmd, args, {cwd, stdio: 'inherit', shell: process.platform === 'win32'})
+const run = (cmd, args, cwd = root) => execFileSync(cmd, args, {cwd, stdio: 'inherit', shell: cmd === 'npm' && process.platform === 'win32'})
 const out = (cmd, args, cwd = root) => execFileSync(cmd, args, {cwd, encoding: 'utf8'}).trim()
 
 const remote = out('git', ['remote', 'get-url', 'origin'])
