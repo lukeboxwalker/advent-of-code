@@ -4,26 +4,19 @@
             <q-separator class="col q-ml-xl q-mr-xl"/>
         </div>
         <div class="row justify-center">
-            <router-link to="/" class=" text-h5 q-ma-lg">
-                <q-avatar >
-                    <q-icon  :name="fabGithub"/>
+            <a href="https://github.com/lukeboxwalker/advent-of-code" target="_blank" class="text-h5 q-ma-lg">
+                <q-avatar>
+                    <q-icon :name="fabGithub"/>
                 </q-avatar>
                 Github
-            </router-link>
+            </a>
 
-            <router-link to="/" class=" text-h5 q-ma-lg">
+            <a href="https://adventofcode.com" target="_blank" class="text-h5 q-ma-lg">
                 <q-avatar>
-                    <q-icon s :name="fabDiscord"/>
+                    <q-icon name="star"/>
                 </q-avatar>
-                Discord
-            </router-link>
-
-            <router-link to="/" class="text-h5 q-ma-lg">
-                <q-avatar>
-                    <q-icon dark  name="mail"/>
-                </q-avatar>
-                Contact
-            </router-link>
+                adventofcode.com
+            </a>
         </div>
 
         <div v-for="ref in flatIcon.refList">
@@ -45,7 +38,7 @@ export default {
 </script>
 
 <script setup>
-import {fabGithub, fabDiscord} from '@quasar/extras/fontawesome-v6'
+import {fabGithub} from '@quasar/extras/fontawesome-v6'
 import {useFlatIconStore} from "../store/flaticon";
 
 const flatIcon = useFlatIconStore()

@@ -1,43 +1,22 @@
-import {createRouter, createWebHashHistory, createWebHistory} from "vue-router";
+import {createRouter, createWebHashHistory} from "vue-router";
 import YearOverview from "./components/YearOverview.vue";
 import DayOverview from "./components/DayOverview.vue";
 import Day from "./components/Day.vue";
-
-const years = [
-    "2020",
-    "2021"
-].join("|")
-
-const days = Array(24).fill()
-    .map((x, i) => (i + 1).toLocaleString('en-US', {
-        minimumIntegerDigits: 2,
-        useGrouping: false
-    })).join("|")
+import {useFlatIconStore} from "./store/flaticon";
 
 const routes = [
-    {
-        path: '/',
-        component: YearOverview
-    },
-    {
-        path: '/:year(' + years + ')',
-        component: DayOverview,
-    },
-    {
-        path: '/:year(' + years + ')/:day(' + days + ')',
-        component: Day,
-    }
+    {path: '/', component: YearOverview},
+    {path: '/:year(\\d{4})', component: DayOverview},
+    {path: '/:year(\\d{4})/:day(\\d{2})', component: Day},
 ]
 
 const router = createRouter({
     history: createWebHashHistory(),
-    routes
+    routes,
+    scrollBehavior: () => ({top: 0})
 })
 
-
-import {useFlatIconStore} from "./store/flaticon";
-
-router.beforeEach((to) => {
+router.beforeEach(() => {
     useFlatIconStore().set(null)
 })
 
