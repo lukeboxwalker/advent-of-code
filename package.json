@@ -2,10 +2,10 @@
   "name": "lukeboxwalker",
   "version": "0.1.0",
   "scripts": {
-    "deploy": "bash gh-pages-deploy.sh",
-    "generate": "node scripts/generate-data.mjs",
-    "prebuild": "node scripts/generate-data.mjs",
-    "predev": "node scripts/generate-data.mjs",
+    "deploy": "node tools/deploy.mjs",
+    "generate": "node tools/generate-data.mjs",
+    "prebuild": "node tools/generate-data.mjs",
+    "predev": "node tools/generate-data.mjs",
     "build": "vite build",
     "dev": "vite --port 8080",
     "preview": "vite preview --port 5050"
