@@ -133,3 +133,7 @@ pnpm-debug.log*
 *.sw?
 
 /public/data
+
+# Python bytecode
+__pycache__/
+*.pyc
