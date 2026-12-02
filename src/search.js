@@ -1,6 +1,8 @@
 // All-round search over years, titles and solutions (puzzle code + answers).
 // Every whitespace-separated term must match somewhere in a day (AND), case-insensitive.
 
+import {asImage} from './answer'
+
 export const CATEGORIES = [
     {key: 'year', label: 'Year'},
     {key: 'title', label: 'Title'},
@@ -50,7 +52,7 @@ export function search(docs, query, enabled) {
         const fields = {
             year: d.year,
             title: d.title.toLowerCase(),
-            solution: `${d.part1 ?? ''}\n${d.part2 ?? ''}\n${d.code}`.toLowerCase(),
+            solution: `${asImage(d.part1) ? '' : d.part1 ?? ''}\n${asImage(d.part2) ? '' : d.part2 ?? ''}\n${d.code}`.toLowerCase(),
         }
         const active = CATEGORIES.map(c => c.key).filter(k => enabled.has(k))
         // each term has to hit at least one enabled category
