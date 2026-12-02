@@ -1,7 +1,7 @@
-PyYAML==6.0.3
-coverage==6.1.2
-numpy==2.0.0
-parameterized==0.8.1
-requests==2.32.4
-opencv-python==4.12.0.88
-Pillow==11.3.0
+PyYAML==6.0.4
+coverage==7.18.0
+numpy==2.5.5
+parameterized==0.9.0
+requests==2.34.2
+opencv-python==5.1.0.95
+Pillow==13.0.0
