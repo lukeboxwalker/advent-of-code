@@ -3,7 +3,7 @@
 <a href="https://www.python.org/downloads/release/python-31212">![version](https://img.shields.io/badge/python-v3.12-blue)</a>
 <a href="https://github.com/lukeboxwalker/advent-of-code/commits/master">![commit](https://img.shields.io/github/last-commit/lukeboxwalker/advent-of-code)</a>
 
-#  Advent of Code 🎄
+#  [Advent of Code](https://lukeboxwalker.github.io/advent-of-code/#/) 🎄 
 
 This repository contains my solutions for [Advent of Code](https://adventofcode.com/) by [Eric Wastl](http://was.tl/).
 
