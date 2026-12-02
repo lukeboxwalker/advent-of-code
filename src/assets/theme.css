@@ -1,0 +1,47 @@
+:root {
+  --bg: #1c1d21;
+  --card: #24262b;
+  --card-hi: #2b2e34;
+  --line: #33373d;
+  --green: #1fa04a;
+  --green-dim: #235030;
+  --text: #d4d6d9;
+  --muted: #7d8590;
+  --bad: #d9534f;
+}
+
+html, body { background: var(--bg) !important; color: var(--text); }
+body {
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+
+.page { max-width: 980px; margin: 0 auto; padding: 48px 20px 24px; }
+.glow { color: var(--green); text-shadow: 0 0 10px rgba(31, 160, 74, .45); }
+.dim { color: var(--green-dim); }
+.muted { color: var(--muted); }
+.bad { color: var(--bad); text-shadow: none; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--green); font-size: .95rem;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+a.pill:hover { border-color: var(--green); transform: translateY(-1px); }
+
+.tile {
+  display: flex; align-items: center; gap: 20px;
+  padding: 16px 22px; margin-bottom: 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+}
+.tile:hover {
+  transform: translateY(-3px); background: var(--card-hi);
+  border-color: var(--green-dim); box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+}
+.tile .art { width: 64px; height: 64px; flex: none; }
+
+.fade-in { animation: fadeUp .45s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

@@ -1,53 +1,47 @@
 <template>
-  <div class="q-pa-xl">
-    <Title title="Advent of Code"></Title>
-    <div class="text-center text-h6 q-mt-md glow" v-if="years.length">
-      {{ totalStars }} ★ collected in {{ years.length }} years
+  <div class="page">
+    <Title title="Advent of Code"/>
+    <div class="text-center q-mt-lg fade-in" v-if="years.length">
+      <span class="pill"><StarIcon/> stars = {{ totalStars }}; years = {{ years.length }};</span>
     </div>
-    <q-card v-for="item in years" :key="item.year" @click="router.push('/' + item.year)"
-            class="q-ma-xl q-hoverable cursor-pointer">
-      <q-card-section class="row">
-        <div class="col-1">
-          <q-img class="icon" :src="icon(item.year)"/>
+    <SearchBox @active="searching = $event"/>
+    <div class="q-mt-xl" v-show="!searching">
+      <div v-for="(item, i) in years" :key="item.year" class="tile fade-in"
+           :style="{animationDelay: i * 60 + 'ms'}" @click="router.push('/' + item.year)">
+        <div class="art"><YearIcon :year="item.year"/></div>
+        <div class="year-text grow">
+          <span class="dim">{year: </span><span class="glow">{{ item.year }}</span><span class="dim">}</span>
+          <div class="meta muted">0x{{ Number(item.year).toString(16).toUpperCase() }}</div>
         </div>
-        <div class="col-8 flex flex-center">
-          <div class="year-text text-h4 text-center">
-            {:year <span class="glow"> {{ item.year }}</span>}
-          </div>
+        <div class="stats">
+          <span class="stars"><StarIcon/> {{ item.stars }}</span>
+          <span class="muted">{{ item.solvedDays }}/{{ item.days.length }} solved</span>
         </div>
-        <div class="col-3 flex flex-center text-h6">
-          <span class="glow">{{ item.stars }} ★</span>
-          <span class="q-ml-md year-text">{{ item.solvedDays }} days solved</span>
-        </div>
-      </q-card-section>
-    </q-card>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
-import {computed} from "vue";
+import {computed, ref} from "vue";
 import Title from "./Title.vue"
+import SearchBox from "./SearchBox.vue"
+import StarIcon from "./icons/StarIcon.vue"
+import YearIcon from "./icons/YearIcon.vue"
 import router from "../router";
-import {useFlatIconStore} from "../store/flaticon";
 import {useDayStore} from "../store/day";
 
+const searching = ref(false)
 const store = useDayStore()
 store.load()
 const years = computed(() => store.years)
 const totalStars = computed(() => years.value.reduce((a, y) => a + y.stars, 0))
-
-const icons = ["christmas-candle.png", "presents.png", "christmas-bell.png", "christmas-wreath.png"]
-const icon = (year) => import.meta.env.BASE_URL + icons[Number(year) % icons.length]
-
-useFlatIconStore().set([{
-  creator: "Icons created by Freepik - Flaticon",
-  url: "https://www.flaticon.com/free-icons/test",
-  title: "test icons"
-}])
 </script>
 
 <style scoped>
-.year-text { color: #235030; }
-.glow { color: green; text-shadow: 0 0 15px green; }
-.icon { width: 100px; height: 100px; }
+.year-text { font-size: 1.9rem; }
+.grow { flex: 1; }
+.meta { font-size: .9rem; margin-top: 2px; }
+.stats { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.stars { display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem; color: #e3c04a; }
 </style>

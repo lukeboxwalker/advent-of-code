@@ -62,11 +62,13 @@ mkdirSync(out, {recursive: true})
 writeFileSync(join(out, 'aoc_api.py'), show('aoc/api.py') ?? '')
 
 const index = []
+const searchDocs = []
 for (const year of Object.keys(years).sort((a, b) => b - a)) {
     const days = []
     let stars = 0
     for (const day of [...years[year]].sort()) {
         const base = `year_${year}/day_${day}`
+        // README is only mined for the puzzle title; it is never shipped to the site.
         const readme = show(`${base}/README.md`)
         const code = show(`${base}/puzzle.py`)
         const {part1, part2} = parseSolution(show(`${base}/solution.txt`))
@@ -74,6 +76,7 @@ for (const year of Object.keys(years).sort((a, b) => b - a)) {
         const solved = part1 !== null
         stars += (part1 ? 1 : 0) + (part2 ? 1 : 0)
         days.push({day, title, part1, part2, solved})
+        searchDocs.push({year, day, title, part1, part2, code: code ?? ''})
 
         mkdirSync(join(out, year), {recursive: true})
         // Data files the puzzle reads at runtime, so it can run in the browser.
@@ -87,13 +90,12 @@ for (const year of Object.keys(years).sort((a, b) => b - a)) {
         }
         writeFileSync(join(out, year, `${day}.files.json`), JSON.stringify(files))
         writeFileSync(join(out, year, `${day}.json`), JSON.stringify({
-            year, day, title, part1, part2, readme: readme ?? '', code: code ?? ''
+            year, day, title, part1, part2, code: code ?? ''
         }))
     }
-    const yearReadme = show(`year_${year}/README.md`) ?? ''
-    const prolog = yearReadme.match(/## Prolog[^\n]*\n([\s\S]*?)(?=\n## |$)/)?.[1].trim() ?? ''
-    index.push({year, stars, solvedDays: days.filter(d => d.solved).length, prolog, days})
+    index.push({year, stars, solvedDays: days.filter(d => d.solved).length, days})
 }
 
+writeFileSync(join(out, 'search.json'), JSON.stringify(searchDocs))
 writeFileSync(join(out, 'index.json'), JSON.stringify({generatedFrom: ref, years: index}))
 console.log(`Generated data for ${index.map(y => `${y.year} (${y.stars}★)`).join(', ')} from ${ref}`)

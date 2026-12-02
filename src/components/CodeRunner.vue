@@ -1,12 +1,12 @@
 <template>
   <div class="runner">
     <div class="toolbar row items-center q-gutter-sm q-mb-sm">
-      <q-btn color="green" text-color="black" icon="play_arrow" label="Run" :loading="running"
+      <q-btn color="green-5" text-color="black" icon="play_arrow" label="Run" :loading="running"
              :disable="running" @click="run"/>
       <q-btn v-if="running" color="red" icon="stop" label="Stop" @click="stop"/>
       <q-btn flat color="green" icon="content_copy" label="Copy" @click="copy"/>
       <q-space/>
-      <span class="file-name">puzzle.py</span>
+      <span class="file-name">$ python3 puzzle.py</span>
     </div>
 
     <div class="editor">
@@ -118,9 +118,9 @@ onBeforeUnmount(() => worker?.terminate())
 <style scoped>
 .file-name { color: #6b8; font-size: .9rem; }
 .editor {
-  background: #1c1b22;
-  border: 1px solid #235030;
-  border-radius: 6px;
+  background: #1f2024;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   overflow-x: auto;
   font-size: .85rem;
   line-height: 1.5;
@@ -137,8 +137,8 @@ onBeforeUnmount(() => worker?.terminate())
   vertical-align: top;
 }
 .src { white-space: pre; padding: 0 12px; background: transparent !important; }
-.console { border: 1px solid #235030; border-radius: 6px; background: #0b0e0b; }
-.console-head { padding: 6px 12px; color: green; border-bottom: 1px solid #235030; }
+.console { border: 1px solid var(--line); border-radius: 12px; background: #17181b; }
+.console-head { padding: 6px 12px; color: var(--green); border-bottom: 1px solid var(--line); }
 .status { color: #8a8; font-size: .85rem; margin-right: 8px; }
 .console-body {
   margin: 0;
