@@ -13,24 +13,10 @@ cookies = {
 
 
 def html_to_markdown(text: str):
-    text = re.search('<main>(.|\n)*</main>', text).group(0)
-    text = text.replace('<em class="star">', "<b>") \
-        .replace("<main>", "") \
-        .replace("</main>", "") \
-        .replace('<article class="day-desc">', "") \
-        .replace("</article>", "") \
-        .replace('</em>', "</b>") \
-        .replace('<em>', "<b>") \
-
-    text = re.sub('<script>.*</script>', "", text)
-    text = re.sub('<p class="day-success">*</p>', "", text)
-    text = re.sub('<p>Your puzzle answer was <code>[0-9]*</code>.</p>', "", text)
-
-    title = re.search('<h2>--- .* ---</h2>', text).group(0)[8:-9]
-    text = re.sub('<h2>--- .* ---</h2>', "<h1>" + title + " 🎄</h1><p>Copyright (c) Eric Wastl</p><a href=" + url + str(
-        day) + ">Link to Day " + str(day) + "</a><h2>Part One 🎁</h2>", text)
-    text = re.sub('<h2 id="part2">--- Part Two ---</h2>', "<h2>Part Two 🎁</h2>", text)
-    return text
+    title = re.search('<h2>--- Day [0-9]+: (.*) ---</h2>', text).group(1)
+    return (f"# Day {day}: {title}\n"
+            "Copyright (c) Eric Wastl\n\n"
+            f"[Link to Day {day}]({url}{day})\n")
 
 
 if __name__ == '__main__':
