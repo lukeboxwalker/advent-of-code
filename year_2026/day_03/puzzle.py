@@ -19,27 +19,17 @@ def part_1(values: list) -> int:
 
 def part_2(values: list) -> int:
     points = {(x, y) for x, row in enumerate(values) for y, c in enumerate(row) if c == "#"}
-    squares = set()
+    count = 0
 
-    for p in points:
-        dists = sorted(((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2, q) for q in points)
-        for i in range(len(dists)):
-            for j in range(i + 1, len(dists)):
-                da, a = dists[i]
-                db, b = dists[j]
-                if da != db:
-                    break
+    for px, py in points:
+        for qx, qy in points:
+            dx, dy = qx - px, qy - py
+            if dx == 0 and dy == 0:
+                continue
+            if (px - dy, py + dx) in points and (qx - dy, qy + dx) in points:
+                count += 1
 
-                pa = (a[0] - p[0], a[1] - p[1])
-                pb = (b[0] - p[0], b[1] - p[1])
-                if pa[0] * pb[0] + pa[1] * pb[1] != 0:
-                    continue
-                for c in [q for dist, q in dists if dist == da + db]:
-                    ca = (a[0] - c[0], a[1] - c[1])
-                    cb = (b[0] - c[0], b[1] - c[1])
-                    if ca[0] * cb[0] + ca[1] * cb[1] == 0:
-                        squares.add(tuple(sorted((p, a, b, c))))
-    return len(squares)
+    return count // 4
 
 
 if __name__ == '__main__':
